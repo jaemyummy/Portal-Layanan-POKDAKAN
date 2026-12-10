@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produksi & Hasil Tangkapan - SIM Perikanan POKDAKAN</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #0f2e4f;
+      --ocean: #14507f;
+      --teal: #0f8a7e;
+      --teal-light: #e6f5f3;
+      --line: #e3e9ef;
+      --ink: #12263a;
+      --muted: #64748b;
+      --bg: #f4f7fa;
+    }
+
+    body {
+      font-family: "Poppins", "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* ===== Sidebar ===== */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -290px;
+      width: 290px;
+      height: 100vh;
+      background: #ffffff;
+      border-right: 1px solid var(--line);
+      box-shadow: 4px 0 24px rgba(15, 46, 79, 0.08);
+      z-index: 1000;
+      overflow-y: auto;
+      transition: left 0.3s ease;
+    }
+    .sidebar.active { left: 0; }
+    .sidebar::-webkit-scrollbar { width: 6px; }
+    .sidebar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+    .sidebar-header {
+      padding: 1.15rem 1.35rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--navy);
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .sidebar-menu { list-style: none; padding: 0.4rem 0; }
+
+    .sidebar-menu a {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.8rem 1.35rem;
+      text-decoration: none;
+      color: #334155;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border-left: 3px solid transparent;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .sidebar-menu a i { width: 22px; text-align: center; color: var(--teal); }
+    .sidebar-menu a:hover {
+      background: var(--teal-light);
+      color: var(--teal);
+      border-left-color: var(--teal);
+    }
+
+    /* ===== Overlay ===== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 46, 79, 0.4);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 900;
+    }
+    .overlay.active { opacity: 1; visibility: visible; }
+
+    /* ===== Topbar ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.85rem 1.5rem;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .menu-toggle {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: all 0.2s ease;
+    }
+    .menu-toggle:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      box-shadow: 0 4px 12px rgba(15, 138, 126, 0.15);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+    .brand i { color: var(--teal); font-size: 1.25rem; }
+    .brand small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ===== Hero ===== */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--ocean) 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #a7f3ec;
+      border: 1px solid rgba(167, 243, 236, 0.4);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.2rem;
+    }
+
+    header h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.9rem;
+      max-width: 720px;
+    }
+
+    header p {
+      max-width: 620px;
+      font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    /* ===== Layout ===== */
+    .container {
+      max-width: 1080px;
+      margin: -2.5rem auto 0;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 6px 24px rgba(15, 46, 79, 0.06);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: rise 0.6s ease forwards;
+    }
+    .card:nth-child(2) { animation-delay: 0.08s; }
+    .card:nth-child(3) { animation-delay: 0.16s; }
+    .card:nth-child(4) { animation-delay: 0.24s; }
+
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+      position: relative;
+      padding-left: 0.9rem;
+    }
+    .section-title::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.25rem;
+      bottom: 0.25rem;
+      width: 4px;
+      border-radius: 2px;
+      background: var(--teal);
+    }
+
+    .welcome-text {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0.6rem 0 1.6rem;
+    }
+
+    /* ===== Embed ===== */
+    .embed-box {
+      width: 100%;
+      margin-top: 1.25rem;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+    }
+    .embed-box iframe {
+      display: block;
+      width: 100%;
+      border: 0;
+    }
+    .embed-form iframe { height: 900px; }
+    .embed-sheet iframe { height: 480px; }
+    .embed-looker iframe { height: 480px; }
+
+    .embed-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      background: var(--teal-light);
+      color: var(--teal);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    /* ===== Action buttons ===== */
+    .action-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--teal);
+      color: #ffffff;
+      padding: 0.7rem 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all 0.25s ease;
+    }
+    .btn-action:hover {
+      background: #0d766c;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 138, 126, 0.3);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--navy);
+      border: 1px solid var(--line);
+      padding: 0.7rem 1.4rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+    .btn-outline:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.3px;
+      border-top: 1px solid var(--line);
+      margin-top: 2.5rem;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      header { padding: 2.5rem 1.25rem 3.5rem; }
+      header h1 { font-size: 1.65rem; }
+      .card { padding: 1.4rem; }
+      .embed-form iframe { height: 760px; }
+      .embed-sheet iframe, .embed-looker iframe { height: 380px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">Profil POKDAKAN</div>
+    <ul class="sidebar-menu">
+      <li><a href="sejarah.html"><i class="fa-solid fa-clock"></i><span>Sejarah Kelompok</span></a></li>
+      <li><a href="data dasar.html"><i class="fa-solid fa-file-lines"></i><span>Data Dasar Kelompok</span></a></li>
+      <li><a href="data anggota.html"><i class="fa-solid fa-users"></i><span>Data Anggota Kelompok</span></a></li>
+      <li><a href="data komoditas.html"><i class="fa-solid fa-fish"></i><span>Data Komoditas Perikanan</span></a></li>
+    </ul>
+
+    <div class="sidebar-header">Pilih Pelayanan</div>
+    <ul class="sidebar-menu">
+      <li><a href="index.html"><i class="fa-solid fa-chart-pie"></i><span>Dashboard Data</span></a></li>
+      <li><a href="index.html"><i class="fa-solid fa-user-group"></i><span>Pendaftaran Kelompok &amp; Anggota</span></a></li>
+      <li><a href="Buku Tamu Kelompok.html"><i class="fa-solid fa-user-check"></i><span>Tamu &amp; Agenda Surat</span></a></li>
+      <li><a href="Kas Kelompok.html"><i class="fa-solid fa-wallet"></i><span>Kas Kelompok</span></a></li>
+      <li><a href="Hasil Produksi Kelompok.html" style="background: var(--teal-light); color: var(--teal); border-left-color: var(--teal);"><i class="fa-solid fa-industry"></i><span>Produksi &amp; Hasil Tangkapan</span></a></li>
+      <li><a href="Notulen Rapat.html"><i class="fa-solid fa-clipboard-list"></i><span>Notulen Rapat</span></a></li>
+      <li><a href="Rencana Kegiatan Kelompok.html"><i class="fa-solid fa-calendar-days"></i><span>Rencana Kegiatan</span></a></li>
+      <li><a href="Rencana Usaha Kelompok.html"><i class="fa-solid fa-chart-line"></i><span>Rencana Usaha Kelompok</span></a></li>
+      <li><a href="Rencana Usaha Bersama.html"><i class="fa-solid fa-chess"></i><span>Rencana Usaha Bersama</span></a></li>
+      <li><a href="Invetaris.html"><i class="fa-solid fa-warehouse"></i><span>Inventaris Barang</span></a></li>
+      <li><a href="Iuran Kelompok.html" style="background: var(--teal-light); color: var(--teal); border-left-color: var(--teal);"><i class="fa-solid fa-industry"></i><span>Produksi & Hasil Tangkapan</span></a></li>
+      <li><a href="Simpan Pinjam Kelompok.html"><i class="fa-solid fa-coins"></i><span>Simpan Pinjam Anggota</span></a></li>
+      <li><a href="Pola Tebar.html"><i class="fa-solid fa-diagram-project"></i><span>Pola Tebar</span></a></li>
+    </ul>
+  </div>
+
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Buka menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="brand">
+      <i class="fa-solid fa-fish"></i>
+      <div>
+        SIM Perikanan
+        <small>POKDAKAN &bull; Kelompok 2</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <header>
+    <div class="hero-inner">
+      <span class="hero-badge"><i class="fa-solid fa-industry"></i> Layanan POKDAKAN</span>
+      <h1>Produksi & Hasil Tangkapan</h1>
+      <p>Kelola dan pantau produksi dan hasil tangkapan kelompok POKDAKAN. Catat melalui Google Form, pantau data di Google Spreadsheet, dan lihat analisis melalui Looker Studio.</p>
+    </div>
+  </header>
+
+  <!-- Konten -->
+  <main class="container">
+    <!-- Google Form -->
+    <section class="card">
+      <h2 class="section-title">Input / Catat Data</h2>
+      <p class="welcome-text">Silakan isi formulir berikut untuk mencatat hasil produksi dan tangkapan kelompok perikanan. Data akan otomatis tersimpan di Google Spreadsheet.</p>
+
+      <div class="embed-box embed-form">
+        <!-- GANTI src dengan link Google Form Iuran Kelompok -->
+        <iframe
+          src="GANTI_DENGAN_LINK_GFORM_PRODUKSI_AND_HASIL_TANGKAPAN"
+          title="Formulir Produksi & Hasil Tangkapan POKDAKAN"
+          loading="lazy">
+          Memuat formulir…
+        </iframe>
+      </div>
+
+      <div class="action-row">
+        <a href="GANTI_DENGAN_LINK_GFORM_PRODUKSI_AND_HASIL_TANGKAPAN" class="btn-action" target="_blank" rel="noopener">
+          <i class="fa-solid fa-up-right-from-square"></i> Buka Formulir di Tab Baru
+        </a>
+        <a href="GANTI_DENGAN_LINK_SPREADSHEET_PRODUKSI_AND_HASIL_TANGKAPAN" class="btn-outline" target="_blank" rel="noopener">
+          <i class="fa-solid fa-table"></i> Buka Spreadsheet Iuran
+        </a>
+      </div>
+
+      <span class="embed-note">
+        <i class="fa-solid fa-circle-info"></i> Data pembayaran iuran tersimpan otomatis di Google Spreadsheet
+      </span>
+    </section>
+
+    <!-- Spreadsheet -->
+    <section class="card">
+      <h2 class="section-title">Data Produksi & Hasil Tangkapan</h2>
+      <p class="welcome-text">Pantau produksi dan hasil tangkapan secara real-time melalui Google Spreadsheet.</p>
+
+      <div class="embed-box embed-sheet">
+        <!-- GANTI src dengan link "Publish to web" Spreadsheet Iuran Kelompok -->
+        <iframe
+          src="GANTI_DENGAN_LINK_PUBLISH_SPREADSHEET_PRODUKSI_AND_HASIL_TANGKAPAN"
+          title="Data Produksi & Hasil Tangkapan POKDAKAN"
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <div class="action-row">
+        <a href="GANTI_DENGAN_LINK_SPREADSHEET_PRODUKSI_AND_HASIL_TANGKAPAN" class="btn-outline" target="_blank" rel="noopener">
+          <i class="fa-solid fa-table"></i> Buka Spreadsheet Lengkap
+        </a>
+      </div>
+
+      <span class="embed-note">
+        <i class="fa-solid fa-circle-info"></i> Data diperbarui otomatis dari Google Spreadsheet
+      </span>
+    </section>
+
+    <!-- Looker Studio -->
+    <section class="card">
+      <h2 class="section-title">Analisis Produksi & Hasil Tangkapan</h2>
+      <p class="welcome-text">Dashboard interaktif untuk memantau produksi dan hasil tangkapan berdasarkan data dari Google Spreadsheet.</p>
+
+      <div class="embed-box embed-looker">
+        <!-- GANTI src dengan link embed Looker Studio Iuran Kelompok -->
+        <iframe
+          src="GANTI_DENGAN_LINK_EMBED_LOOKER_PRODUKSI_AND_HASIL_TANGKAPAN"
+          title="Dashboard Analisis Produksi & Hasil Tangkapan POKDAKAN"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <span class="embed-note">
+        <i class="fa-solid fa-circle-info"></i> Data otomatis terupdate dari Google Spreadsheet
+      </span>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Sistem Informasi Manajemen Perikanan Kelompok 2 &mdash; POKDAKAN
+  </footer>
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+
+    function toggleSidebar() {
+      sidebar.classList.toggle("active");
+      overlay.classList.toggle("active");
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove("active");
+      overlay.classList.remove("active");
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeSidebar();
+    });
+  </script>
+</body>
+</html>
