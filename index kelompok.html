@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard SIM Perikanan - POKDAKAN</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #0f2e4f;
+      --ocean: #14507f;
+      --teal: #0f8a7e;
+      --teal-light: #e6f5f3;
+      --line: #e3e9ef;
+      --ink: #12263a;
+      --muted: #64748b;
+      --bg: #f4f7fa;
+    }
+
+    body {
+      font-family: "Poppins", "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* ===== Sidebar ===== */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -290px;
+      width: 290px;
+      height: 100vh;
+      background: #ffffff;
+      border-right: 1px solid var(--line);
+      box-shadow: 4px 0 24px rgba(15, 46, 79, 0.08);
+      z-index: 1000;
+      overflow-y: auto;
+      transition: left 0.3s ease;
+    }
+    .sidebar.active { left: 0; }
+    .sidebar::-webkit-scrollbar { width: 6px; }
+    .sidebar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+    .sidebar-header {
+      padding: 1.15rem 1.35rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--navy);
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .sidebar-menu { list-style: none; padding: 0.4rem 0; }
+
+    .sidebar-menu a {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.8rem 1.35rem;
+      text-decoration: none;
+      color: #334155;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border-left: 3px solid transparent;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .sidebar-menu a i { width: 22px; text-align: center; color: var(--teal); }
+    .sidebar-menu a:hover {
+      background: var(--teal-light);
+      color: var(--teal);
+      border-left-color: var(--teal);
+    }
+
+    /* ===== Overlay ===== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 46, 79, 0.4);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 900;
+    }
+    .overlay.active { opacity: 1; visibility: visible; }
+
+    /* ===== Topbar ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.85rem 1.5rem;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .menu-toggle {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: all 0.2s ease;
+    }
+    .menu-toggle:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      box-shadow: 0 4px 12px rgba(15, 138, 126, 0.15);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+    .brand i { color: var(--teal); font-size: 1.25rem; }
+    .brand small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ===== Hero ===== */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--ocean) 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #a7f3ec;
+      border: 1px solid rgba(167, 243, 236, 0.4);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.2rem;
+    }
+
+    header h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.9rem;
+      max-width: 720px;
+    }
+
+    header p {
+      max-width: 620px;
+      font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    /* ===== Layout ===== */
+    .container {
+      max-width: 1080px;
+      margin: -2.5rem auto 0;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 6px 24px rgba(15, 46, 79, 0.06);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: rise 0.6s ease forwards;
+    }
+    .card:nth-child(2) { animation-delay: 0.08s; }
+    .card:nth-child(3) { animation-delay: 0.16s; }
+    .card:nth-child(4) { animation-delay: 0.24s; }
+
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+      position: relative;
+      padding-left: 0.9rem;
+    }
+    .section-title::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.25rem;
+      bottom: 0.25rem;
+      width: 4px;
+      border-radius: 2px;
+      background: var(--teal);
+    }
+
+    .welcome-text {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0.6rem 0 1.6rem;
+    }
+
+    /* ===== Data embed ===== */
+    .data-embed {
+      width: 100%;
+      margin-top: 1.25rem;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+    }
+    .data-embed iframe {
+      display: block;
+      width: 100%;
+      height: 420px;
+      border: 0;
+    }
+
+    .embed-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      background: var(--teal-light);
+      color: var(--teal);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    /* ===== Action buttons ===== */
+    .action-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--teal);
+      color: #ffffff;
+      padding: 0.7rem 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all 0.25s ease;
+    }
+    .btn-action:hover {
+      background: #0d766c;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 138, 126, 0.3);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--navy);
+      border: 1px solid var(--line);
+      padding: 0.7rem 1.4rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+    .btn-outline:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.3px;
+      border-top: 1px solid var(--line);
+      margin-top: 2.5rem;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      header { padding: 2.5rem 1.25rem 3.5rem; }
+      header h1 { font-size: 1.65rem; }
+      .card { padding: 1.4rem; }
+      .data-embed iframe { height: 340px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">Profil POKDAKAN</div>
+    <ul class="sidebar-menu">
+      <li><a href="sejarah.html"><i class="fa-solid fa-clock"></i><span>Sejarah Kelompok</span></a></li>
+      <li><a href="data dasar.html"><i class="fa-solid fa-file-lines"></i><span>Data Dasar Kelompok</span></a></li>
+      <li><a href="data anggota.html"><i class="fa-solid fa-users"></i><span>Data Anggota Kelompok</span></a></li>
+      <li><a href="data komoditas.html"><i class="fa-solid fa-fish"></i><span>Data Komoditas Perikanan</span></a></li>
+    </ul>
+
+    <div class="sidebar-header">Pilih Pelayanan</div>
+    <ul class="sidebar-menu">
+      <li><a href="index.html"><i class="fa-solid fa-user-group"></i><span>Pendaftaran Kelompok &amp; Anggota</span></a></li>
+      <li><a href="Buku Tamu Kelompok.html"><i class="fa-solid fa-user-check"></i><span>Tamu &amp; Agenda Surat</span></a></li>
+      <li><a href="Kas Kelompok.html"><i class="fa-solid fa-wallet"></i><span>Kas Kelompok</span></a></li>
+      <li><a href="Hasil Tangkapan Kelompok.html"><i class="fa-solid fa-industry"></i><span>Produksi &amp; Hasil Tangkapan</span></a></li>
+      <li><a href="Notulen Rapat.html"><i class="fa-solid fa-clipboard-list"></i><span>Notulen Rapat</span></a></li>
+      <li><a href="Rencana Kegiatan Kelompok.html"><i class="fa-solid fa-calendar-days"></i><span>Rencana Kegiatan Kelompok</span></a></li>
+      <li><a href="Rencana Usaha Kelompok.html"><i class="fa-solid fa-chart-line"></i><span>Rencana Usaha Kelompok</span></a></li>
+      <li><a href="Rencana Usaha Bersama.html"><i class="fa-solid fa-chess"></i><span>Rencana Usaha Bersama</span></a></li>
+      <li><a href="Inventaris.html"><i class="fa-solid fa-warehouse"></i><span>Inventaris Barang</span></a></li>
+      <li><a href="Iuran Kelompok.html"><i class="fa-solid fa-money-bill-wave"></i><span>Iuran Kelompok</span></a></li>
+      <li><a href="Simpan Pinjam Kelompok.html"><i class="fa-solid fa-coins"></i><span>Simpan Pinjam Anggota</span></a></li>
+      <li><a href="Pola Tebar"><i class="fa-solid fa-diagram-project"></i><span>Pola Tebar</span></a></li>
+    </ul>
+  </div>
+
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Buka menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="brand">
+      <i class="fa-solid fa-fish"></i>
+      <div>
+        SIM Perikanan
+        <small>POKDAKAN &bull; Kelompok 2</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <header>
+    <div class="hero-inner">
+      <span class="hero-badge"><i class="fa-solid fa-water"></i> Dashboard Data</span>
+      <h1>Dashboard Data Kelompok &amp; Anggota</h1>
+      <p>Halaman ini menampilkan data kelompok dan anggota POKDAKAN yang telah terdaftar, yang tersimpan di Google Spreadsheet dan disajikan melalui Looker Studio.</p>
+    </div>
+  </header>
+
+  <!-- Konten -->
+  <main class="container">
+    <!-- Data Kelompok -->
+    <section class="card">
+      <h2 class="section-title">Data Kelompok Terdaftar</h2>
+      <p class="welcome-text">Daftar kelompok POKDAKAN yang telah melakukan pendaftaran melalui Google Form. Data diperbarui otomatis dari Google Spreadsheet.</p>
+
+      <div class="data-embed">
+        <!-- GANTI src dengan link "Publish to web" Spreadsheet Data Kelompok -->
+        <iframe
+          src="https://docs.google.com/spreadsheets/d/e/2PACX-1vTyudi_gKURyk0g9_thYrR7CjIahmmloH2gwgB7zkzWNkheTRX7Y15PCSdWTSzersGHroMeoUaEuKR7/pubhtml?gid=0&single=true"
+          title="Data Kelompok Terdaftar"
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <div class="action-row">
+        <a href="https://docs.google.com/spreadsheets/d/10vehOpiFXIkjwqJqmhDjMZ1dASc6KR9p58Z54K-9S6s/edit?usp=sharing" class="btn-outline" target="_blank" rel="noopener">
+          <i class="fa-solid fa-table"></i> Buka Spreadsheet Kelompok
+        </a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSec63FiwkygnA6bwk3yrSR8XUSl6Ph9rJomqcvQSnQTf60fkQ/viewform?usp=dialog" class="btn-action">
+          <i class="fa-solid fa-user-plus"></i> Daftarkan Kelompok Baru
+        </a>
+      </div>
+
+      <span class="embed-note">
+        <i class="fa-solid fa-circle-info"></i> Data diperbarui otomatis dari Google Spreadsheet
+      </span>
+    </section>
+
+    <!-- Data Anggota -->
+    <section class="card">
+      <h2 class="section-title">Data Anggota Terdaftar</h2>
+      <p class="welcome-text">Daftar anggota yang telah mendaftar dan terhubung dengan kelompok masing-masing. Data bersumber dari Google Form Pendaftaran Anggota.</p>
+
+      <div class="data-embed">
+        <!-- GANTI src dengan link "Publish to web" Spreadsheet Data Anggota -->
+        <iframe
+          src="https://docs.google.com/spreadsheets/d/e/2PACX-1vTd8wIeGpapvrLAYH4ETbLRzdKHPVPuF8lu8RfCTNyXr_EFCPO4o2qD6DjFtc5OoBGzlSCvbArkiQCm/pubhtml?gid=0&single=true"
+          title="Data Anggota Terdaftar"
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <div class="action-row">
+        <a href="https://docs.google.com/spreadsheets/d/1xy0l4HdKlFmpoWLrik4Th18MkSqKUGaxqcJheldJqaI/edit?usp=sharing" class="btn-outline" target="_blank" rel="noopener">
+          <i class="fa-solid fa-table"></i> Buka Spreadsheet Anggota
+        </a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSec63FiwkygnA6bwk3yrSR8XUSl6Ph9rJomqcvQSnQTf60fkQ/viewform?usp=dialog" class="btn-action">
+          <i class="fa-solid fa-user-plus"></i> Daftarkan Anggota Baru
+        </a>
+      </div>
+
+      <span class="embed-note">
+        <i class="fa-solid fa-circle-info"></i> Data diperbarui otomatis dari Google Spreadsheet
+      </span>
+    </section>
+
+    <!-- Analisis Data -->
+    <section class="card">
+      <h2 class="section-title">Analisis Data</h2>
+      <p class="welcome-text">Dashboard interaktif yang diperbarui secara berkala berdasarkan data dari Google Spreadsheet.</p>
+      <div class="data-embed">
+        <iframe
+          src="https://datastudio.google.com/embed/reporting/c6ea3719-4692-4c11-894d-aa2a5ca56289/page/page_12345"
+          title="Dashboard Analisis Data POKDAKAN"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+      <span class="embed-note">
+        <i class="fa-solid fa-circle-info"></i> Data otomatis terupdate setiap 15 menit
+      </span>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Sistem Informasi Manajemen Perikanan Kelompok 2 &mdash; POKDAKAN
+  </footer>
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+
+    function toggleSidebar() {
+      sidebar.classList.toggle("active");
+      overlay.classList.toggle("active");
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove("active");
+      overlay.classList.remove("active");
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeSidebar();
+    });
+  </script>
+</body>
+</html>
