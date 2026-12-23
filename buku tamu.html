@@ -20,6 +20,8 @@
       --ink: #12263a;
       --muted: #64748b;
       --bg: #f4f7fa;
+      --gold: #e6a817;
+      --gold-light: #fdf6e3;
     }
 
     body {
@@ -224,6 +226,7 @@
     .card:nth-child(2) { animation-delay: 0.08s; }
     .card:nth-child(3) { animation-delay: 0.16s; }
     .card:nth-child(4) { animation-delay: 0.24s; }
+    .card:nth-child(5) { animation-delay: 0.32s; }
 
     @keyframes rise {
       to { opacity: 1; transform: translateY(0); }
@@ -303,6 +306,8 @@
       font-size: 0.9rem;
       font-weight: 600;
       text-decoration: none;
+      border: none;
+      cursor: pointer;
       border-radius: 8px;
       transition: all 0.25s ease;
     }
@@ -324,12 +329,105 @@
       font-weight: 500;
       text-decoration: none;
       border-radius: 8px;
+      cursor: pointer;
       transition: all 0.2s ease;
     }
     .btn-outline:hover {
       border-color: var(--teal);
       color: var(--teal);
     }
+
+    /* ===== Kepuasan: rating bar ===== */
+    .rating-summary {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--gold-light);
+      border: 1px solid #f2e2b3;
+      border-radius: 12px;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .rating-score {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .rating-stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 2px; }
+    .rating-desc { font-size: 0.82rem; color: var(--muted); }
+
+    /* ===== Modal GForm ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 46, 79, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1200;
+      padding: 1.25rem;
+      backdrop-filter: blur(3px);
+    }
+    .modal-overlay.active { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 720px;
+      height: 86vh;
+      max-height: 840px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      animation: pop 0.25s ease;
+    }
+    @keyframes pop {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1.2rem;
+      border-bottom: 1px solid var(--line);
+      background: #f8fafc;
+    }
+    .modal-header h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .modal-header h3 i { color: var(--gold); }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .modal-close:hover { color: #dc2626; border-color: #dc2626; }
+
+    .modal-body { flex: 1; background: #f8fafc; }
+    .modal-body iframe { width: 100%; height: 100%; border: 0; display: block; }
 
     /* ===== Footer ===== */
     .footer {
@@ -349,6 +447,7 @@
       .card { padding: 1.4rem; }
       .embed-form iframe { height: 760px; }
       .embed-sheet iframe, .embed-looker iframe { height: 380px; }
+      .modal-box { height: 90vh; max-height: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -371,17 +470,18 @@
     <ul class="sidebar-menu">
       <li><a href="index.html"><i class="fa-solid fa-chart-pie"></i><span>Dashboard Data</span></a></li>
       <li><a href="index.html"><i class="fa-solid fa-user-group"></i><span>Pendaftaran Kelompok &amp; Anggota</span></a></li>
-      <li><a href="Buku Tamu Kelompok.html"><i class="fa-solid fa-user-check"></i><span>Tamu &amp; Agenda Surat</span></a></li>
+      <li><a href="Buku Tamu Kelompok.html" style="background: var(--teal-light); color: var(--teal); border-left-color: var(--teal);"><i class="fa-solid fa-user-check"></i><span>Tamu &amp; Agenda Surat</span></a></li>
       <li><a href="Kas Kelompok.html"><i class="fa-solid fa-wallet"></i><span>Kas Kelompok</span></a></li>
-      <li><a href="Hasil Produksi Kelompok.html" style="background: var(--teal-light); color: var(--teal); border-left-color: var(--teal);"><i class="fa-solid fa-industry"></i><span>Produksi &amp; Hasil Tangkapan</span></a></li>
+      <li><a href="Hasil Produksi Kelompok.html"><i class="fa-solid fa-industry"></i><span>Produksi &amp; Hasil Tangkapan</span></a></li>
       <li><a href="Notulen Rapat.html"><i class="fa-solid fa-clipboard-list"></i><span>Notulen Rapat</span></a></li>
       <li><a href="Rencana Kegiatan Kelompok.html"><i class="fa-solid fa-calendar-days"></i><span>Rencana Kegiatan</span></a></li>
       <li><a href="Rencana Usaha Kelompok.html"><i class="fa-solid fa-chart-line"></i><span>Rencana Usaha Kelompok</span></a></li>
       <li><a href="Rencana Usaha Bersama.html"><i class="fa-solid fa-chess"></i><span>Rencana Usaha Bersama</span></a></li>
       <li><a href="Invetaris.html"><i class="fa-solid fa-warehouse"></i><span>Inventaris Barang</span></a></li>
-      <li><a href="Iuran Kelompok.html" style="background: var(--teal-light); color: var(--teal); border-left-color: var(--teal);"><i class="fa-solid fa-industry"></i><span>Produksi & Hasil Tangkapan</span></a></li>
+      <li><a href="Iuran Kelompok.html"><i class="fa-solid fa-money-bill-wave"></i><span>Iuran Kelompok</span></a></li>
       <li><a href="Simpan Pinjam Kelompok.html"><i class="fa-solid fa-coins"></i><span>Simpan Pinjam Anggota</span></a></li>
       <li><a href="Pola Tebar.html"><i class="fa-solid fa-diagram-project"></i><span>Pola Tebar</span></a></li>
+      <li><a href="#kepuasan-layanan"><i class="fa-solid fa-face-smile"></i><span>Layanan Kepuasan</span></a></li>
     </ul>
   </div>
 
@@ -406,86 +506,149 @@
     <div class="hero-inner">
       <span class="hero-badge"><i class="fa-solid fa-user-check"></i> Layanan POKDAKAN</span>
       <h1>Tamu & Agenda Surat</h1>
-      <p>Kelola dan pantau data tamu dan agenda surat kelompok POKDAKAN. Catat melalui Google Form, pantau data di Google Spreadsheet, dan lihat analisis melalui Looker Studio.</p>
+      <p>Kelola dan pantau data tamu dan agenda surat kelompok POKDAKAN dalam satu tempat. Catat melalui Google Form, pantau data di Google Spreadsheet, dan lihat analisis melalui Looker Studio.</p>
     </div>
   </header>
 
   <!-- Konten -->
   <main class="container">
-    <!-- Google Form -->
+
+    <!-- Form -->
     <section class="card">
-      <h2 class="section-title">Input / Catat Data</h2>
-      <p class="welcome-text">Silakan isi formulir berikut untuk mencatat tamu yang berkunjung dan agenda surat kelompok. Data akan otomatis tersimpan di Google Spreadsheet.</p>
+      <h2 class="section-title">Input / Catat Tamu &amp; Agenda Surat</h2>
+      <p class="welcome-text">Silakan isi formulir berikut untuk mencatat tamu yang berkunjung serta surat masuk dan surat keluar kelompok. Data akan otomatis tersimpan di Google Spreadsheet.</p>
 
       <div class="embed-box embed-form">
-        <!-- GANTI src dengan link Google Form Iuran Kelompok -->
-        <iframe
-          src="GANTI_DENGAN_LINK_GFORM_TAMU_AND_AGENDA_SURAT"
-          title="Formulir Tamu & Agenda Surat POKDAKAN"
-          loading="lazy">
-          Memuat formulir…
-        </iframe>
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfY3rHrnNaKguRTP8oWAYfQrYoYzChrXRK4D3b2dTGOcE00WQ/viewform?embedded=true" title="Formulir Tamu Kelompok dan Agenda Surat POKDAKAN" loading="lazy">Memuat formulir…</iframe>
       </div>
 
       <div class="action-row">
-        <a href="GANTI_DENGAN_LINK_GFORM_TAMU_AND_AGENDA_SURAT" class="btn-action" target="_blank" rel="noopener">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfY3rHrnNaKguRTP8oWAYfQrYoYzChrXRK4D3b2dTGOcE00WQ/viewform" class="btn-action" target="_blank" rel="noopener">
           <i class="fa-solid fa-up-right-from-square"></i> Buka Formulir di Tab Baru
         </a>
-        <a href="GANTI_DENGAN_LINK_SPREADSHEET_TAMU_AND_AGENDA_SURAT" class="btn-outline" target="_blank" rel="noopener">
-          <i class="fa-solid fa-table"></i> Buka Spreadsheet Iuran
+        <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vS_Y3uJFQ7AiE7rdoKrbdGUWBd1wzD1rWK9I67E4ioK98JucO70Zg8OkmkHW4adsK8Wlj64vDPzMSy9/pubhtml" class="btn-outline" target="_blank" rel="noopener">
+          <i class="fa-solid fa-table"></i> Buka Spreadsheet
         </a>
       </div>
 
-      <span class="embed-note">
-        <i class="fa-solid fa-circle-info"></i> Data pembayaran iuran tersimpan otomatis di Google Spreadsheet
-      </span>
+      <span class="embed-note"><i class="fa-solid fa-circle-info"></i> Data tersimpan otomatis di Google Spreadsheet</span>
     </section>
 
     <!-- Spreadsheet -->
     <section class="card">
-      <h2 class="section-title">Data Tamu & Agenda Surat</h2>
-      <p class="welcome-text">Pantau data tamu dan agenda surat secara real-time melalui Google Spreadsheet.</p>
+      <h2 class="section-title">Data Tamu &amp; Agenda Surat</h2>
+      <p class="welcome-text">Pantau data kunjungan tamu dan agenda surat secara real-time melalui Google Spreadsheet.</p>
 
       <div class="embed-box embed-sheet">
-        <!-- GANTI src dengan link "Publish to web" Spreadsheet Iuran Kelompok -->
-        <iframe
-          src="GANTI_DENGAN_LINK_PUBLISH_SPREADSHEET_TAMU_AND_AGENDA_SURAT"
-          title="Data Tamu & Agenda Surat POKDAKAN"
-          loading="lazy">
-        </iframe>
+        <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vS_Y3uJFQ7AiE7rdoKrbdGUWBd1wzD1rWK9I67E4ioK98JucO70Zg8OkmkHW4adsK8Wlj64vDPzMSy9/pubhtml?widget=true&amp;headers=false" title="Data Tamu dan Agenda Surat POKDAKAN" loading="lazy"></iframe>
       </div>
 
       <div class="action-row">
-        <a href="GANTI_DENGAN_LINK_SPREADSHEET_TAMU_AND_AGENDA_SURAT" class="btn-outline" target="_blank" rel="noopener">
+        <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vS_Y3uJFQ7AiE7rdoKrbdGUWBd1wzD1rWK9I67E4ioK98JucO70Zg8OkmkHW4adsK8Wlj64vDPzMSy9/pubhtml" class="btn-outline" target="_blank" rel="noopener">
           <i class="fa-solid fa-table"></i> Buka Spreadsheet Lengkap
+        </a>
+        <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vS_Y3uJFQ7AiE7rdoKrbdGUWBd1wzD1rWK9I67E4ioK98JucO70Zg8OkmkHW4adsK8Wlj64vDPzMSy9/pub?output=ods" class="btn-outline" target="_blank" rel="noopener">
+          <i class="fa-solid fa-download"></i> Unduh (.ods)
         </a>
       </div>
 
-      <span class="embed-note">
-        <i class="fa-solid fa-circle-info"></i> Data diperbarui otomatis dari Google Spreadsheet
-      </span>
+      <span class="embed-note"><i class="fa-solid fa-circle-info"></i> Data diperbarui otomatis dari Google Spreadsheet</span>
     </section>
 
     <!-- Looker Studio -->
     <section class="card">
-      <h2 class="section-title">Analisis Tamu & Agenda Surat</h2>
-      <p class="welcome-text">Dashboard interaktif untuk memantau data tamu dan agenda surat berdasarkan data dari Google Spreadsheet.</p>
+      <h2 class="section-title">Analisis Tamu &amp; Agenda Surat</h2>
+      <p class="welcome-text">Dashboard interaktif untuk memantau kunjungan tamu dan agenda surat berdasarkan data dari Google Spreadsheet.</p>
 
       <div class="embed-box embed-looker">
-        <!-- GANTI src dengan link embed Looker Studio Iuran Kelompok -->
+        <iframe src="https://lookerstudio.google.com/embed/reporting/59be9a87-570e-44b5-9f53-fb3276225b9a/page/page_12345" title="Dashboard Analisis Tamu dan Agenda Surat POKDAKAN" allowfullscreen loading="lazy"></iframe>
+      </div>
+
+      <span class="embed-note"><i class="fa-solid fa-circle-info"></i> Data otomatis terupdate dari Google Spreadsheet</span>
+    </section>
+
+    <!-- Layanan Kepuasan -->
+    <section class="card" id="kepuasan-layanan">
+      <h2 class="section-title">Layanan Kepuasan</h2>
+      <p class="welcome-text">Sampaikan penilaian Anda terhadap pelayanan POKDAKAN melalui formulir singkat. Hasil survei ditampilkan langsung dari Google Spreadsheet di bawah ini.</p>
+
+      <!-- Ringkasan skor (sesuaikan angka manual atau lewat formula di spreadsheet) -->
+      <div class="rating-summary">
+        <div class="rating-score">4.8</div>
+        <div>
+          <div class="rating-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star-half-stroke"></i>
+          </div>
+          <div class="rating-desc">Rata-rata kepuasan anggota terhadap layanan kelompok</div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-action" onclick="openFormKepuasan()">
+          <i class="fa-solid fa-face-smile"></i> Isi Survei Kepuasan
+        </button>
+        <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQmk9rjdmm2tsIUeurTgITUKDlA1Ehv5mfs0eAkCyRIFBGFam9gCAo0qSQk7uSxQzjxHh0oVqPVbBxS/pubhtml"
+           class="btn-outline" target="_blank" rel="noopener">
+          <i class="fa-solid fa-table"></i> Buka Spreadsheet Kepuasan
+        </a>
+        <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQmk9rjdmm2tsIUeurTgITUKDlA1Ehv5mfs0eAkCyRIFBGFam9gCAo0qSQk7uSxQzjxHh0oVqPVbBxS/pub?output=ods"
+           class="btn-outline" target="_blank" rel="noopener">
+          <i class="fa-solid fa-download"></i> Unduh (.ods)
+        </a>
+      </div>
+
+      <div class="embed-box embed-sheet">
+        <!-- GANTI src dengan link "Publish to web" Spreadsheet Hasil Kepuasan -->
         <iframe
-          src="GANTI_DENGAN_LINK_EMBED_LOOKER_TAMU_AND_AGENDA_SURAT"
-          title="Dashboard Analisis Tamu & Agenda Surat POKDAKAN"
-          allowfullscreen
+          src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQmk9rjdmm2tsIUeurTgITUKDlA1Ehv5mfs0eAkCyRIFBGFam9gCAo0qSQk7uSxQzjxHh0oVqPVbBxS/pubhtml?widget=true&amp;headers=false"
+          title="Hasil Survei Kepuasan Layanan"
           loading="lazy">
         </iframe>
       </div>
 
       <span class="embed-note">
-        <i class="fa-solid fa-circle-info"></i> Data otomatis terupdate dari Google Spreadsheet
+        <i class="fa-solid fa-circle-info"></i> Hasil survei diperbarui otomatis dari Google Spreadsheet
       </span>
     </section>
+
+    <!-- Looker Studio Kepuasan -->
+    <section class="card">
+      <h2 class="section-title">Analisis Kepuasan Layanan</h2>
+      <p class="welcome-text">Dashboard interaktif untuk memantau hasil survei kepuasan berdasarkan data dari Google Spreadsheet.</p>
+
+      <div class="embed-box embed-looker">
+        <iframe src="https://lookerstudio.google.com/embed/reporting/ae432249-51e2-45cc-86a5-1076221f8ec7/page/page_12345" title="Dashboard Analisis Kepuasan Layanan POKDAKAN" allowfullscreen loading="lazy"></iframe>
+      </div>
+
+      <span class="embed-note"><i class="fa-solid fa-circle-info"></i> Data otomatis terupdate dari Google Spreadsheet</span>
+    </section>
   </main>
+
+  <!-- Modal Google Form Kepuasan -->
+  <div class="modal-overlay" id="modalKepuasan" onclick="closeFormKepuasan(event)">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalKepuasanTitle">
+      <div class="modal-header">
+        <h3 id="modalKepuasanTitle">
+          <i class="fa-solid fa-clipboard-check"></i> Survei Kepuasan Layanan
+        </h3>
+        <button type="button" class="modal-close" onclick="closeFormKepuasan()" aria-label="Tutup formulir">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <!-- GANTI src dengan link Google Form survei kepuasan (akhiri dengan ?embedded=true) -->
+        <iframe
+          src="https://docs.google.com/forms/d/e/1FAIpQLSdxCCrfKrJbSqSuejmnkesmy6T82J2NNxJUUpUTi2cyD4l-pg/viewform?embedded=true"
+          title="Formulir Survei Kepuasan"
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
 
   <footer class="footer">
     Sistem Informasi Manajemen Perikanan Kelompok 2 &mdash; POKDAKAN
@@ -494,6 +657,7 @@
   <script>
     const sidebar = document.getElementById("sidebar");
     const overlay = document.getElementById("overlay");
+    const modalKepuasan = document.getElementById("modalKepuasan");
 
     function toggleSidebar() {
       sidebar.classList.toggle("active");
@@ -505,8 +669,26 @@
       overlay.classList.remove("active");
     }
 
+    function openFormKepuasan() {
+      modalKepuasan.classList.add("active");
+      closeSidebar();
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeFormKepuasan(e) {
+      // Jika dipanggil dari klik overlay, hanya tutup bila klik di luar kotak modal
+      if (e && e.target !== modalKepuasan) return;
+      modalKepuasan.classList.remove("active");
+      document.body.style.overflow = "";
+    }
+
+
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeSidebar();
+      if (e.key === "Escape") {
+        closeSidebar();
+        modalKepuasan.classList.remove("active");
+        document.body.style.overflow = "";
+      }
     });
   </script>
 </body>
