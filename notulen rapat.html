@@ -251,6 +251,17 @@
       background: var(--teal);
     }
 
+    .sub-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 1.75rem 0 0;
+    }
+    .sub-title i { color: var(--teal); }
+
     .welcome-text {
       color: var(--muted);
       font-size: 0.92rem;
@@ -518,9 +529,8 @@
       <p class="welcome-text">Silakan isi formulir berikut untuk mencatat hasil rapat dan notulen kelompok. Data akan otomatis tersimpan di Google Spreadsheet.</p>
 
       <div class="embed-box embed-form">
-        <!-- GANTI src dengan link Google Form Notulen Rapat -->
         <iframe
-          src="GANTI_DENGAN_LINK_GFORM_NOTULEN_RAPAT"
+          src="https://docs.google.com/forms/d/e/1FAIpQLSfsax8yVTPrVieqeqJN5nv58ODK15RyV6lDn1CHQcdtUyV-Jg/viewform?embedded=true"
           title="Formulir Notulen Rapat POKDAKAN"
           loading="lazy">
           Memuat formulir…
@@ -528,10 +538,10 @@
       </div>
 
       <div class="action-row">
-        <a href="GANTI_DENGAN_LINK_GFORM_NOTULEN_RAPAT" class="btn-action" target="_blank" rel="noopener">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfsax8yVTPrVieqeqJN5nv58ODK15RyV6lDn1CHQcdtUyV-Jg/viewform" class="btn-action" target="_blank" rel="noopener">
           <i class="fa-solid fa-up-right-from-square"></i> Buka Formulir di Tab Baru
         </a>
-        <a href="GANTI_DENGAN_LINK_SPREADSHEET_NOTULEN_RAPAT" class="btn-outline" target="_blank" rel="noopener">
+        <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQU3KqewvHV_8hyznL2HpXE1M1BDinwsySjMmvX1w8UuCkp1nL2YhooEbDdR60ZEIio8QaE446Ht0QS/pubhtml" class="btn-outline" target="_blank" rel="noopener">
           <i class="fa-solid fa-table"></i> Buka Spreadsheet
         </a>
       </div>
@@ -547,16 +557,15 @@
       <p class="welcome-text">Pantau notulen rapat kelompok secara real-time melalui Google Spreadsheet.</p>
 
       <div class="embed-box embed-sheet">
-        <!-- GANTI src dengan link "Publish to web" Spreadsheet Notulen Rapat -->
         <iframe
-          src="GANTI_DENGAN_LINK_PUBLISH_SPREADSHEET_NOTULEN_RAPAT"
+          src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQU3KqewvHV_8hyznL2HpXE1M1BDinwsySjMmvX1w8UuCkp1nL2YhooEbDdR60ZEIio8QaE446Ht0QS/pubhtml?widget=true&amp;headers=false"
           title="Data Notulen Rapat POKDAKAN"
           loading="lazy">
         </iframe>
       </div>
 
       <div class="action-row">
-        <a href="GANTI_DENGAN_LINK_SPREADSHEET_NOTULEN_RAPAT" class="btn-outline" target="_blank" rel="noopener">
+        <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQU3KqewvHV_8hyznL2HpXE1M1BDinwsySjMmvX1w8UuCkp1nL2YhooEbDdR60ZEIio8QaE446Ht0QS/pubhtml" class="btn-outline" target="_blank" rel="noopener">
           <i class="fa-solid fa-table"></i> Buka Spreadsheet Lengkap
         </a>
       </div>
@@ -572,9 +581,8 @@
       <p class="welcome-text">Dashboard interaktif untuk memantau notulen rapat kelompok berdasarkan data dari Google Spreadsheet.</p>
 
       <div class="embed-box embed-looker">
-        <!-- GANTI src dengan link embed Looker Studio Notulen Rapat -->
         <iframe
-          src="GANTI_DENGAN_LINK_EMBED_LOOKER_NOTULEN_RAPAT"
+          src="https://datastudio.google.com/embed/reporting/d5c5e30b-c494-4801-9d65-4b38efa67828/page/page_12345"
           title="Dashboard Analisis Notulen Rapat POKDAKAN"
           allowfullscreen
           loading="lazy">
@@ -589,7 +597,7 @@
     <!-- Layanan Kepuasan -->
     <section class="card" id="kepuasan-layanan">
       <h2 class="section-title">Layanan Kepuasan</h2>
-      <p class="welcome-text">Sampaikan penilaian Anda terhadap pelayanan POKDAKAN melalui formulir singkat. Hasil survei ditampilkan langsung dari Google Spreadsheet di bawah ini.</p>
+      <p class="welcome-text">Sampaikan penilaian Anda terhadap pelayanan POKDAKAN melalui formulir singkat. Hasil survei dianalisis melalui Looker Studio dan ditampilkan langsung dari Google Spreadsheet di bawah ini.</p>
 
       <!-- Ringkasan skor (sesuaikan angka manual atau lewat formula di spreadsheet) -->
       <div class="rating-summary">
@@ -610,23 +618,33 @@
         <button type="button" class="btn-action" onclick="openFormKepuasan()">
           <i class="fa-solid fa-face-smile"></i> Isi Survei Kepuasan
         </button>
-        <a href="GANTI_DENGAN_LINK_SPREADSHEET_KEPUASAN"
+        <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vTTmq8nDup9h4YqyadxIvkx3YMxdZ0BAz_uKBDmVxKiGgSTwCwbk2NknCGkB0PPoch82e2zTFKri2V7/pubhtml"
            class="btn-outline" target="_blank" rel="noopener">
           <i class="fa-solid fa-table"></i> Buka Spreadsheet Kepuasan
         </a>
       </div>
 
+      <h3 class="sub-title"><i class="fa-solid fa-table"></i> Data Hasil Survei</h3>
       <div class="embed-box embed-sheet">
-        <!-- GANTI src dengan link "Publish to web" Spreadsheet Hasil Kepuasan -->
         <iframe
-          src="GANTI_DENGAN_LINK_PUBLISH_SPREADSHEET_KEPUASAN"
+          src="https://docs.google.com/spreadsheets/d/e/2PACX-1vTTmq8nDup9h4YqyadxIvkx3YMxdZ0BAz_uKBDmVxKiGgSTwCwbk2NknCGkB0PPoch82e2zTFKri2V7/pubhtml?widget=true&amp;headers=false"
           title="Hasil Survei Kepuasan Layanan"
           loading="lazy">
         </iframe>
       </div>
 
+      <h3 class="sub-title"><i class="fa-solid fa-chart-column"></i> Analisis Kepuasan</h3>
+      <div class="embed-box embed-looker">
+        <iframe
+          src="https://datastudio.google.com/embed/reporting/00440461-aec2-4a27-a0a6-52ac5c5c3313/page/page_12345"
+          title="Dashboard Analisis Kepuasan terhadap Notulen Rapat"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+
       <span class="embed-note">
-        <i class="fa-solid fa-circle-info"></i> Hasil survei diperbarui otomatis dari Google Spreadsheet
+        <i class="fa-solid fa-circle-info"></i> Hasil survei &amp; analisis diperbarui otomatis dari Google Spreadsheet
       </span>
     </section>
   </main>
@@ -643,9 +661,8 @@
         </button>
       </div>
       <div class="modal-body">
-        <!-- GANTI src dengan link Google Form survei kepuasan (akhiri dengan ?embedded=true) -->
         <iframe
-          src="GANTI_DENGAN_LINK_GFORM_KEPUASAN"
+          src="https://docs.google.com/forms/d/e/1FAIpQLSdmigxzE3s0Gp6fwGkxKBdMPt5zN-ZyA5h2hzbasZgqgpMOFA/viewform?embedded=true"
           title="Formulir Survei Kepuasan"
           loading="lazy">
         </iframe>
